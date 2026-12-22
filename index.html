@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="koyu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mahmut Furkan KARAKAYA</title>
+<meta name="description" content="Etkileşimli müzik dersleri, müzik tarihi atlası, konservatuvar hazırlığı ve Türkçe Librosa rehberi.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://mfurkankarakaya.github.io/">
+<meta property="og:title" content="Mahmut Furkan KARAKAYA">
+<meta property="og:description" content="Etkileşimli müzik dersleri, müzik tarihi atlası, konservatuvar hazırlığı ve Türkçe Librosa rehberi.">
+<link rel="canonical" href="https://mfurkankarakaya.github.io/">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#1f2427">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23464bc4'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='10.5' cy='22.5' rx='4' ry='3'/%3E%3Cellipse cx='21.5' cy='20.5' rx='4' ry='3'/%3E%3Cpath d='M12.5 8.5 25.5 6v4.5L12.5 13z'/%3E%3Cpath d='M12.5 9h2v13.5h-2zM23.5 7h2v13.5h-2z'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+/* Tema, sayfa çizilmeden önce belirlenir; açılışta renk sıçraması olmaz.
+   Anahtar adı bu sayfaya özeldir: diğer siteler aynı alan adını paylaşır. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('ana-sayfa-tema'); } catch (e) {}
+  if (t === 'acik') {
+    document.documentElement.dataset.tema = 'acik';
+    document.querySelector('meta[name="theme-color"]').content = '#eef0ee';
+  }
+})();
+</script>
+<style>
+:root {
+  --zemin: #1f2427;
+  --kart: #2a3034;
+  --kart-basili: #323a3f;
+  --kenar: #3a4348;
+  --yazi: #e6e7e3;
+  --soluk: #aab2b4;
+  --odak: #a9b4f5;
+  color-scheme: dark;
+}
+:root[data-tema="acik"] {
+  --zemin: #eef0ee;
+  --kart: #fff;
+  --kart-basili: #f6f7f5;
+  --kenar: #d3d9d6;
+  --yazi: #1f272b;
+  --soluk: #556066;
+  --odak: #464bc4;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body, h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding:
+    calc(1.25rem + env(safe-area-inset-top))
+    calc(1rem + env(safe-area-inset-right))
+    calc(1.25rem + env(safe-area-inset-bottom))
+    calc(1rem + env(safe-area-inset-left));
+  font: 400 1rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  color: var(--yazi);
+}
+html { background: var(--zemin); }
+
+/* Kimlik */
+.ust {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+h1 {
+  font: 400 clamp(1.75rem, 8.4vw, 2.25rem)/1.12 "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
+  letter-spacing: -.01em;
+}
+h1 span { display: block; }
+
+.tema {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -.25rem -.5rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--soluk);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tema svg { width: 1.375rem; height: 1.375rem; transition: transform .3s ease; }
+[data-tema="acik"] .tema svg { transform: rotate(180deg); }
+
+/* Projeler */
+.projeler { display: grid; gap: .75rem; }
+.kart {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  padding: .875rem;
+  border: 1px solid var(--kenar);
+  border-radius: .875rem;
+  background: var(--kart);
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.kart:active { background: var(--kart-basili); transform: scale(.985); }
+.kapak { flex: none; width: 5rem; height: 5rem; border-radius: .375rem; display: block; }
+.metin { min-width: 0; }
+h2 { font-size: 1.0625rem; font-weight: 650; line-height: 1.25; }
+.metin p { margin-top: .1875rem; font-size: .875rem; line-height: 1.4; color: var(--soluk); text-wrap: pretty; }
+.etiket {
+  display: inline-block;
+  margin-top: .5rem;
+  padding: .0625rem .5rem;
+  border: 1px solid var(--kenar);
+  border-radius: .25rem;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+/* Alt kısım */
+.alt {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  text-align: center;
+  font-size: .875rem;
+  color: var(--soluk);
+}
+.alt a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  color: var(--yazi);
+  text-decoration: none;
+}
+.alt svg { width: 1.25rem; height: 1.25rem; }
+
+:focus-visible { outline: 2px solid var(--odak); outline-offset: 3px; }
+.alt a:focus-visible { border-radius: .5rem; }
+
+@media (hover: hover) {
+  .kart:hover { background: var(--kart-basili); border-color: var(--soluk); }
+  .tema:hover { color: var(--yazi); }
+  .alt a:hover { text-decoration: underline; text-underline-offset: .25em; }
+}
+@media (max-width: 359px) {
+  .kart { gap: .75rem; padding: .75rem; }
+  .kapak { width: 4rem; height: 4rem; }
+}
+@media (min-width: 600px) {
+  body { padding-top: 3.5rem; padding-bottom: 2rem; }
+  .ust { margin-bottom: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tema svg { transition: none; }
+  .kart:active { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <h1><span>Mahmut Furkan</span> <span>KARAKAYA</span></h1>
+  <button class="tema" id="tema" type="button" aria-label="Açık temaya geç">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main>
+  <ul class="projeler">
+    <li>
+      <a class="kart" href="https://mfurkankarakaya.github.io/etkilesimli-muzik-atolyesi/">
+        <svg class="kapak" viewBox="0 0 80 80" aria-hidden="true">
+          <rect width="80" height="80" fill="#464bc4"/>
+          <g fill="#fff"><ellipse cx="27" cy="56" rx="8.5" ry="6.3" transform="rotate(-20 27 56)"/><ellipse cx="53" cy="51" rx="8.5" ry="6.3" transform="rotate(-20 53 51)"/><path d="M31.8 25h3.2v30h-3.2zM57.8 20h3.2v30h-3.2z"/></g>
+          <path d="M31.8 24 61 18.4v8.4l-29.2 5.6z" fill="#ff8a93"/>
+        </svg>
+        <div class="metin">
+          <h2>Etkileşimli Müzik Atölyesi</h2>
+          <p>5–8.&nbsp;sınıflar için çevrimdışı, etkileşimli müzik dersi modülleri</p>
+          <span class="etiket">5–8. Sınıf</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="kart" href="https://mfurkankarakaya.github.io/kronofoni/">
+        <!-- Dokuz şerit: atlasın dokuz dönemi, sitedeki dönem renkleriyle -->
+        <svg class="kapak" viewBox="0 0 80 80" aria-hidden="true">
+          <rect width="80" height="80" fill="#f6f6f2"/>
+          <path fill="#9c4024" d="M8 34h5v12H8z"/>
+          <path fill="#a8780f" d="M15.4 29h5v22h-5z"/>
+          <path fill="#7b2236" d="M22.8 24h5v32h-5z"/>
+          <path fill="#1f3266" d="M30.2 16h5v48h-5z"/>
+          <path fill="#5a7a8a" d="M37.6 22h5v36h-5z"/>
+          <path fill="#b3264f" d="M45 11h5v58h-5z"/>
+          <path fill="#1746c9" d="M52.4 19h5v42h-5z"/>
+          <path fill="#0d7a70" d="M59.8 25h5v30h-5z"/>
+          <path fill="#0a6170" d="M67.2 15h5v50h-5z"/>
+        </svg>
+        <div class="metin">
+          <h2>Kronofoni</h2>
+          <p>9&nbsp;dönem, 49&nbsp;alt bölüm ve 93&nbsp;portreyle bütünsel müzik tarihi atlası</p>
+          <span class="etiket">Müzik Tarihi</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="kart" href="https://mfurkankarakaya.github.io/etkilesimli-muzik-hazirlik-atolyesi/">
+        <svg class="kapak" viewBox="0 0 80 80" aria-hidden="true">
+          <rect width="80" height="80" fill="#141930"/>
+          <path d="M0 22h80M0 32h80M0 42h80M0 52h80M0 62h80" stroke="#6d76a3" stroke-width="1.2"/>
+          <g stroke-width="2.2" stroke-linecap="round">
+            <g fill="#a9a4ff" stroke="#a9a4ff"><path d="M23.2 60V31"/><ellipse cx="18" cy="62" rx="5.6" ry="4.1" stroke="none" transform="rotate(-20 18 62)"/></g>
+            <g fill="#ffa95e" stroke="#ffa95e"><path d="M45.2 50V21"/><ellipse cx="40" cy="52" rx="5.6" ry="4.1" stroke="none" transform="rotate(-20 40 52)"/></g>
+            <g fill="#3fcfb0" stroke="#3fcfb0"><path d="M67.2 40V11"/><ellipse cx="62" cy="42" rx="5.6" ry="4.1" stroke="none" transform="rotate(-20 62 42)"/></g>
+          </g>
+        </svg>
+        <div class="metin">
+          <h2>Müzik Hazırlık Atölyesi</h2>
+          <p>Konservatuvar ve müzik teorisi hazırlık çalışmaları</p>
+          <span class="etiket">Teori &amp; Hazırlık</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="kart" href="https://mfurkankarakaya.github.io/librosa-api-rehberi/">
+        <!-- Spektrogram: bir vuruş ve sönümlenen doğuşkanları -->
+        <svg class="kapak" viewBox="0 0 80 80" aria-hidden="true">
+          <defs><linearGradient id="magma" gradientUnits="userSpaceOnUse" x1="16" x2="78" y1="0" y2="0"><stop stop-color="#fcfdbf"/><stop offset=".22" stop-color="#fb8761"/><stop offset=".55" stop-color="#b5367a"/><stop offset="1" stop-color="#1c1044"/></linearGradient></defs>
+          <rect width="80" height="80" fill="#140e36"/>
+          <path fill="#812581" d="M12 0h7v80h-7z"/>
+          <g fill="url(#magma)"><path d="M14 64h66v6H14z"/><path d="M14 51h56v5H14z"/><path d="M14 38.500h45v4.500H14z"/><path d="M14 26.500h33v4H14z"/><path d="M14 15h22v3.500H14z"/></g>
+        </svg>
+        <div class="metin">
+          <h2>Librosa API Rehberi</h2>
+          <p>15&nbsp;modül ve 254&nbsp;fonksiyonla Türkçe ses analizi başvuru rehberi</p>
+          <span class="etiket">API Rehberi</span>
+        </div>
+      </a>
+    </li>
+  </ul>
+</main>
+
+<footer class="alt">
+  <a href="https://github.com/mfurkankarakaya">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    GitHub
+  </a>
+  <p>© 2026 Mahmut Furkan KARAKAYA</p>
+</footer>
+
+<script>
+(function () {
+  var kok = document.documentElement;
+  var dugme = document.getElementById('tema');
+  var cubuk = document.querySelector('meta[name="theme-color"]');
+  function adlandir() {
+    dugme.setAttribute('aria-label', kok.dataset.tema === 'acik' ? 'Koyu temaya geç' : 'Açık temaya geç');
+  }
+  adlandir();
+  dugme.addEventListener('click', function () {
+    var yeni = kok.dataset.tema === 'acik' ? 'koyu' : 'acik';
+    kok.dataset.tema = yeni;
+    cubuk.content = yeni === 'acik' ? '#eef0ee' : '#1f2427';
+    adlandir();
+    try { localStorage.setItem('ana-sayfa-tema', yeni); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
