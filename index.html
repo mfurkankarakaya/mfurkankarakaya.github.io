@@ -68,6 +68,8 @@ body {
     calc(1rem + env(safe-area-inset-left));
   font: 400 1rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
   color: var(--yazi);
+
+   
 }
 html { background: var(--zemin); }
 
@@ -283,6 +285,83 @@ h2 { font-size: 1.0625rem; font-weight: 650; line-height: 1.25; }
     try { localStorage.setItem('ana-sayfa-tema', yeni); } catch (e) {}
   });
 })();
+</script>
+<!-- Instagram İçi Tarayıcı Yönlendirme & Uyarısı -->
+<div id="ig-tarayici-uyari" role="alert" style="display: none;">
+  <div class="ig-uyari-icerik">
+    <p>
+      <strong>Daha iyi bir deneyim için:</strong> Sağ üstteki <strong>⋮</strong> (veya <strong>⋯</strong>) simgesine dokunup <strong>"Tarayıcıda aç"</strong> seçeneğini seçin.
+    </p>
+    <button type="button" id="ig-uyari-kapat" aria-label="Uyarıyı kapat">Tamam</button>
+  </div>
+</div>
+
+<style>
+  #ig-tarayici-uyari {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 99999;
+    background: #ffffff;
+    color: #1f2937;
+    border: 1px solid #d1d5db;
+    border-left: 4px solid #0f766e;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .ig-uyari-icerik {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .ig-uyari-icerik p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  #ig-uyari-kapat {
+    flex-shrink: 0;
+    background: #0f766e;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  (function () {
+    const ua = navigator.userAgent || navigator.vendor || window.opera || '';
+    const isInstagram = ua.includes('Instagram');
+    const isAndroid = /Android/i.test(ua);
+
+    if (!isInstagram) return;
+
+    // Android'de doğrudan Chrome'da açmayı dene
+    if (isAndroid) {
+      const targetUrl = window.location.href.replace(/^https?:\/\//, '');
+      window.location.href = `intent://${targetUrl}#Intent;scheme=https;package=com.android.chrome;end;`;
+    }
+
+    // iOS kullanıcıları veya otomatik yönlendirme engellenirse uyarıyı göster
+    const uyariKutusu = document.getElementById('ig-tarayici-uyari');
+    const kapatBtn = document.getElementById('ig-uyari-kapat');
+
+    uyariKutusu.style.display = 'block';
+    kapatBtn.addEventListener('click', function () {
+      uyariKutusu.style.display = 'none';
+    });
+  })();
 </script>
 </body>
 </html>
